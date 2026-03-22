@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IAReferee — MVP Proposal | AI Dispute Resolution</title>
+  <meta name="description" content="Professional MVP Proposal for IAReferee — an AI-powered shared dispute resolution platform for clients and providers."/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #070d1f;
+      --navy2:   #0d1630;
+      --navy3:   #111c3a;
+      --card:    #131e40;
+      --border:  #1e2f5c;
+      --accent:  #00d4ff;
+      --accent2: #7b5cfa;
+      --green:   #00e5a0;
+      --red:     #ff4d6d;
+      --text:    #e8eef8;
+      --muted:   #7a8aaa;
+      --white:   #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--navy);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(7,13,31,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.3rem; font-weight: 700;
+      color: var(--white);
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-badge {
+      background: linear-gradient(135deg, #00d4ff22, #7b5cfa22);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 0.7rem; font-weight: 600;
+      padding: 3px 10px; border-radius: 50px;
+      letter-spacing: 1px;
+    }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.85rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ─── HERO ────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 100px 2rem 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, #00d4ff10 0%, transparent 70%),
+                  radial-gradient(ellipse 60% 40% at 80% 80%, #7b5cfa12 0%, transparent 60%);
+    }
+    .hero-banner-img {
+      width: 100%; max-width: 900px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: 0 0 80px #00d4ff18;
+      margin-bottom: 2.5rem;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, #00d4ff15, #7b5cfa15);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 0.78rem; font-weight: 600;
+      padding: 6px 18px; border-radius: 50px;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+    h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 1.15rem; color: var(--muted);
+      max-width: 620px; margin: 0 auto 2.5rem;
+    }
+    .hero-badges {
+      display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+      margin-bottom: 3rem;
+    }
+    .badge {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 10px 20px; border-radius: 50px;
+      font-size: 0.9rem; font-weight: 600;
+    }
+    .badge.green { border-color: var(--green); color: var(--green); }
+    .badge.blue  { border-color: var(--accent); color: var(--accent); }
+    .badge.purple{ border-color: var(--accent2); color: var(--accent2); }
+    .scroll-hint {
+      color: var(--muted); font-size: 0.8rem;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    /* ─── SECTIONS ────────────────────────────── */
+    section {
+      max-width: 1100px; margin: 0 auto;
+      padding: 80px 2rem;
+    }
+    .section-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+    h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700; color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .section-desc {
+      color: var(--muted); font-size: 1rem;
+      max-width: 680px; margin-bottom: 3rem;
+    }
+    .divider {
+      width: 100%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin: 0;
+    }
+
+    /* ─── APPROACH / STACK ───────────────────── */
+    .stack-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem; margin-bottom: 2.5rem;
+    }
+    .stack-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .stack-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px #00d4ff10;
+      border-color: var(--accent);
+    }
+    .stack-icon { font-size: 1.8rem; margin-bottom: 0.7rem; }
+    .stack-name { font-weight: 700; color: var(--white); font-size: 1rem; }
+    .stack-tool { color: var(--accent); font-size: 0.85rem; font-weight: 600; margin: 2px 0 8px; }
+    .stack-why  { color: var(--muted); font-size: 0.82rem; line-height: 1.5; }
+
+    .ai-flow {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px; padding: 2rem 2.5rem;
+    }
+    .ai-flow h3 { color: var(--accent); font-size: 1rem; font-weight: 700; margin-bottom: 1.2rem; }
+    .ai-steps { display: flex; flex-direction: column; gap: 1rem; }
+    .ai-step {
+      display: flex; align-items: flex-start; gap: 1rem;
+    }
+    .ai-step-num {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #000; font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .ai-step-text { color: var(--text); font-size: 0.9rem; padding-top: 5px; }
+    .ai-step-text strong { color: var(--accent); }
+
+    /* ─── MVP FEATURES ────────────────────────── */
+    .features-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+    }
+    @media (max-width: 700px) { .features-grid { grid-template-columns: 1fr; } }
+
+    .features-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px; padding: 2rem;
+    }
+    .features-card h3 {
+      font-size: 1rem; font-weight: 700; margin-bottom: 1.2rem;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .features-card.included h3 { color: var(--green); }
+    .features-card.excluded h3 { color: var(--red); }
+    .feature-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      margin-bottom: 0.9rem; font-size: 0.88rem;
+    }
+    .feature-item .icon { flex-shrink: 0; margin-top: 1px; }
+    .feature-item p { color: var(--muted); }
+    .feature-item p strong { color: var(--text); }
+
+    /* ─── UX SCREENS ─────────────────────────── */
+    .flow-img {
+      width: 100%; border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 40px #00d4ff08;
+      margin-bottom: 3rem;
+    }
+    .screens-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .screen-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px; overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .screen-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px #00d4ff12;
+    }
+    .screen-header {
+      background: var(--navy3);
+      border-bottom: 1px solid var(--border);
+      padding: 0.8rem 1.2rem;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .screen-dots { display: flex; gap: 5px; }
+    .dot {
+      width: 10px; height: 10px; border-radius: 50%;
+    }
+    .dot.r { background: #ff5f57; }
+    .dot.y { background: #ffbd2e; }
+    .dot.g { background: #28c840; }
+    .screen-title-bar {
+      flex: 1; text-align: center;
+      font-size: 0.75rem; color: var(--muted);
+    }
+    .screen-body { padding: 1.5rem; }
+    .screen-num {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem;
+    }
+    .screen-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--white);
+      margin-bottom: 1rem;
+    }
+    .ui-mock {
+      background: var(--navy2);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.2rem;
+      font-size: 0.8rem;
+    }
+    .ui-mock-title {
+      color: var(--accent); font-weight: 700; font-size: 0.82rem;
+      margin-bottom: 0.8rem; display: flex; align-items: center; gap: 6px;
+    }
+    .mock-field {
+      background: var(--navy3);
+      border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 12px;
+      color: var(--muted); font-size: 0.78rem;
+      margin-bottom: 0.5rem;
+    }
+    .mock-row {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+    .mock-label { color: var(--muted); font-size: 0.78rem; }
+    .mock-status-ok  { color: var(--green); font-size: 0.78rem; font-weight: 600; }
+    .mock-status-pending { color: #ffbd2e; font-size: 0.78rem; font-weight: 600; }
+    .mock-btn {
+      display: inline-block; padding: 8px 16px; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      text-align: center; margin-top: 0.6rem;
+    }
+    .mock-btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #000;
+    }
+    .mock-btn.success { background: var(--green); color: #000; }
+    .mock-btn.danger  { background: var(--red);   color: #fff; }
+    .mock-btns { display: flex; gap: 8px; margin-top: 0.6rem; }
+    .mock-ruling {
+      background:linear-gradient(135deg,#00e5a015,#00d4ff10);
+      border:1px solid var(--green); border-radius:10px;
+      padding:10px 12px; margin-bottom:0.5rem;
+    }
+    .ruling-label { font-size:0.68rem; font-weight:700; color:var(--green); letter-spacing:1px; }
+    .ruling-val   { font-size:0.9rem; font-weight:800; color:var(--white); }
+    .mock-ref {
+      background:var(--navy3); border:1px solid var(--border);
+      border-radius:8px; padding:8px 12px; font-size:0.73rem;
+      color:var(--muted); margin-top:0.5rem; border-left:3px solid var(--accent);
+    }
+
+    /* ─── DELIVERY ────────────────────────────── */
+    .delivery-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem; margin-bottom: 2.5rem;
+    }
+    .delivery-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.4rem;
+      display: flex; align-items: flex-start; gap: 12px;
+    }
+    .delivery-check {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #00e5a020; border: 1.5px solid var(--green);
+      color: var(--green); font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .delivery-text strong { color: var(--white); font-size: 0.88rem; display: block; }
+    .delivery-text span   { color: var(--muted);  font-size: 0.8rem; }
+
+    .limitations {
+      background: #ff4d6d0d;
+      border: 1px solid #ff4d6d30;
+      border-radius: 16px; padding: 1.5rem 2rem;
+    }
+    .limitations h3 { color: var(--red); font-size: 0.95rem; font-weight: 700; margin-bottom: 1rem; }
+    .limitations ul { padding-left: 1.2rem; }
+    .limitations li { color: var(--muted); font-size: 0.87rem; margin-bottom: 0.4rem; }
+
+    /* ─── TIMELINE ────────────────────────────── */
+    .timeline { display: flex; flex-direction: column; gap: 1rem; }
+    .timeline-row {
+      display: flex; align-items: center; gap: 1.5rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px; padding: 1rem 1.5rem;
+      transition: border-color 0.2s;
+    }
+    .timeline-row:hover { border-color: var(--accent); }
+    .tl-hours {
+      min-width: 60px; text-align: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem; font-weight: 800; color: var(--accent);
+    }
+    .tl-task { flex: 1; color: var(--text); font-size: 0.9rem; }
+    .tl-bar-wrap { flex: 2; background: var(--navy3); border-radius: 10px; height: 6px; overflow: hidden; }
+    .tl-bar { height: 100%; border-radius: 10px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+    .timeline-total {
+      display: flex; align-items: center; justify-content: space-between;
+      background: linear-gradient(135deg, #00d4ff15, #7b5cfa15);
+      border: 1px solid var(--accent);
+      border-radius: 14px; padding: 1.2rem 1.5rem;
+      margin-top: 0.5rem;
+    }
+    .total-label { color: var(--white); font-weight: 700; font-size: 1rem; }
+    .total-val   { color: var(--accent); font-weight: 800; font-size: 1.3rem;
+                   font-family: 'Space Grotesk', sans-serif; }
+    .delivery-time {
+      text-align: center; margin-top: 2rem;
+      font-size: 1.3rem; font-weight: 700; color: var(--white);
+    }
+    .delivery-time span { color: var(--green); }
+
+    /* ─── ROADMAP ─────────────────────────────── */
+    .roadmap-img {
+      width: 100%; border-radius: 20px;
+      border: 1px solid var(--border);
+      margin-bottom: 3rem;
+    }
+    .phases-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .phase-card {
+      border-radius: 20px; padding: 2rem;
+      border: 1px solid var(--border);
+    }
+    .phase-card.p1 { background: linear-gradient(145deg, #00d4ff0a, var(--card)); border-color: var(--accent); }
+    .phase-card.p2 { background: linear-gradient(145deg, #7b5cfa0a, var(--card)); border-color: var(--accent2); }
+    .phase-card.p3 { background: linear-gradient(145deg, #00e5a00a, var(--card)); border-color: var(--green); }
+    .phase-tag {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; margin-bottom: 0.4rem;
+    }
+    .p1 .phase-tag { color: var(--accent); }
+    .p2 .phase-tag { color: var(--accent2); }
+    .p3 .phase-tag { color: var(--green); }
+    .phase-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem; font-weight: 700; color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+    .phase-meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 1.2rem; }
+    .phase-item {
+      display: flex; gap: 10px;
+      margin-bottom: 0.7rem; font-size: 0.85rem;
+    }
+    .phase-dot {
+      width: 6px; height: 6px; border-radius: 50%; margin-top: 8px; flex-shrink: 0;
+    }
+    .p1 .phase-dot { background: var(--accent); }
+    .p2 .phase-dot { background: var(--accent2); }
+    .p3 .phase-dot { background: var(--green); }
+    .phase-item-name { color: var(--text); }
+    .phase-item-why  { color: var(--muted); font-size: 0.77rem; }
+
+    /* ─── PRICING ─────────────────────────────── */
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+    }
+    .pricing-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px; padding: 1.8rem;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .pricing-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px #7b5cfa12;
+    }
+    .pricing-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+    .pricing-model { font-weight: 700; color: var(--white); margin-bottom: 0.3rem; }
+    .pricing-amount { color: var(--accent); font-size: 1.1rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .pricing-desc { color: var(--muted); font-size: 0.82rem; }
+
+    /* ─── WHY WIN ─────────────────────────────── */
+    .why-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.2rem;
+    }
+    .why-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.5rem;
+      display: flex; gap: 1rem; align-items: flex-start;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .why-card:hover { border-color: var(--accent2); transform: translateY(-3px); }
+    .why-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem; font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      line-height: 1; flex-shrink: 0;
+    }
+    .why-title { font-weight: 700; color: var(--white); margin-bottom: 0.3rem; }
+    .why-desc  { color: var(--muted); font-size: 0.85rem; }
+
+    /* ─── FOOTER ──────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem; font-weight: 800;
+      color: var(--white); margin-bottom: 0.5rem;
+    }
+    .footer-logo span { color: var(--accent); }
+    .footer-tagline { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .footer-badges { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; }
+    .fbadge {
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--muted); font-size: 0.78rem; font-weight: 600;
+      padding: 6px 14px; border-radius: 50px;
+    }
+    .footer-copy {
+      color: var(--muted); font-size: 0.75rem; margin-top: 2rem;
+      opacity: 0.5;
+    }
+
+    /* ─── SECTION BG ALTERNATION ─────────────── */
+    section.alt-bg { background: var(--navy2); max-width: 100%; }
+    section.alt-bg .inner { max-width: 1100px; margin: 0 auto; padding: 80px 2rem; }
+
+    /* ─── ANIMATIONS ──────────────────────────── */
+    .fade-in {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">⚖️ <span>IA</span>Referee <div class="nav-badge">PROPOSAL</div></div>
+  <div class="nav-links">
+    <a href="#approach">Approach</a>
+    <a href="#mvp">MVP</a>
+    <a href="#ux">Screens</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#phases">Roadmap</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <img
+    src="iareferee_hero_banner_1774207031975.png"
+    alt="IAReferee — AI Dispute Resolution Platform"
+    class="hero-banner-img fade-in"
+    onerror="this.style.display='none'"
+  />
+  <div class="hero-tag">Contest Submission · MVP Proposal</div>
+  <h1>Resolve Every Dispute.<br/><em>In Real Time, With AI.</em></h1>
+  <p class="hero-sub">
+    A shared AI referee for clients and providers — built on documents both parties approved, delivering instant rulings everyone trusts.
+  </p>
+  <div class="hero-badges fade-in">
+    <div class="badge green">🏆 €50 Prize Target</div>
+    <div class="badge blue">🚀 €100 Build Budget</div>
+    <div class="badge purple">🌐 Bilingual ES + EN (+€25)</div>
+    <div class="badge green">⏱️ 5–7 Days Delivery</div>
+  </div>
+  <div class="scroll-hint">↓ Scroll to explore the full proposal</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 1: APPROACH -->
+<section id="approach">
+  <div class="section-label">01 — Approach</div>
+  <h2>How We'll Build It</h2>
+  <p class="section-desc">A no-server stack that ships in days, not months. Every tool chosen for speed, cost, and reliability at this budget.</p>
+
+  <div class="stack-grid fade-in">
+    <div class="stack-card">
+      <div class="stack-icon">🖥️</div>
+      <div class="stack-name">Frontend / App</div>
+      <div class="stack-tool">Softr</div>
+      <div class="stack-why">No-code web app. Shareable URL, no install needed. Works in any browser for screen sharing.</div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-icon">🗄️</div>
+      <div class="stack-name">Database</div>
+      <div class="stack-tool">Airtable</div>
+      <div class="stack-why">File attachments, approval status fields, session records — all in one place with zero DevOps.</div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-icon">🤖</div>
+      <div class="stack-name">AI Engine</div>
+      <div class="stack-tool">OpenAI GPT-4o</div>
+      <div class="stack-why">Best-in-class document reading, reasoning, and citation. Returns structured JSON rulings.</div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-icon">⚙️</div>
+      <div class="stack-name">Automation</div>
+      <div class="stack-tool">Make.com</div>
+      <div class="stack-why">Glues all pieces. Softr → Airtable → OpenAI → back. No server required. Visual, debuggable.</div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-icon">📁</div>
+      <div class="stack-name">File Storage</div>
+      <div class="stack-tool">Airtable / Google Drive</div>
+      <div class="stack-why">Simple, free, and auditable. Both parties can verify document integrity.</div>
+    </div>
+  </div>
+
+  <div class="ai-flow fade-in">
+    <h3>🧠 How the AI Decision Engine Works</h3>
+    <div class="ai-steps">
+      <div class="ai-step">
+        <div class="ai-step-num">1</div>
+        <div class="ai-step-text">Both parties upload documents → stored securely in <strong>Airtable</strong></div>
+      </div>
+      <div class="ai-step">
+        <div class="ai-step-num">2</div>
+        <div class="ai-step-text">Dispute submitted + accepted by both → <strong>Make.com</strong> triggers the AI call</div>
+      </div>
+      <div class="ai-step">
+        <div class="ai-step-num">3</div>
+        <div class="ai-step-text"><strong>GPT-4o</strong> reads the document + dispute and returns: <strong>Ruling · Explanation · Reference</strong></div>
+      </div>
+      <div class="ai-step">
+        <div class="ai-step-num">4</div>
+        <div class="ai-step-text">Result written back to Airtable → displayed <strong>live on both screens</strong> in real time</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 2: MVP STRUCTURE -->
+<section id="mvp">
+  <div class="section-label">02 — MVP Structure</div>
+  <h2>Exact Scope — Phase 1</h2>
+  <p class="section-desc">What is in, what is out. No surprises. The €100 build delivers all 8 core features.</p>
+
+  <div class="features-grid fade-in">
+    <div class="features-card included">
+      <h3>✅ Included in Phase 1</h3>
+      <div class="feature-item"><span class="icon">🤝</span><p><strong>Usage Agreement Screen</strong> — Both parties confirm rules before any session begins</p></div>
+      <div class="feature-item"><span class="icon">📄</span><p><strong>Document Upload</strong> — One or both parties upload the reference contract/doc</p></div>
+      <div class="feature-item"><span class="icon">👥</span><p><strong>Dual Approval</strong> — Both click "Approve" before any dispute can be filed</p></div>
+      <div class="feature-item"><span class="icon">✍️</span><p><strong>Dispute Submission</strong> — Party A describes the dispute; Party B must accept the framing</p></div>
+      <div class="feature-item"><span class="icon">⚖️</span><p><strong>Acceptance / Rejection</strong> — Party B can reject and request revised framing</p></div>
+      <div class="feature-item"><span class="icon">🤖</span><p><strong>AI Ruling Screen</strong> — Live Ruling + Explanation + Document Reference</p></div>
+      <div class="feature-item"><span class="icon">🌐</span><p><strong>Bilingual UI</strong> — Spanish + English (with €25 bonus)</p></div>
+      <div class="feature-item"><span class="icon">🔗</span><p><strong>Shareable Session URL</strong> — One link, both parties, no install</p></div>
+    </div>
+    <div class="features-card excluded">
+      <h3>❌ Not Included in Phase 1</h3>
+      <div class="feature-item"><span class="icon">🔐</span><p>User accounts / login / authentication</p></div>
+      <div class="feature-item"><span class="icon">💳</span><p>Payment processing between parties</p></div>
+      <div class="feature-item"><span class="icon">🔄</span><p>Multiple simultaneous sessions</p></div>
+      <div class="feature-item"><span class="icon">📱</span><p>Native mobile app (responsive web only)</p></div>
+      <div class="feature-item"><span class="icon">📦</span><p>Session history / archive of past disputes</p></div>
+      <div class="feature-item"><span class="icon">⚖️</span><p>Lawyer or third-party mediator integration</p></div>
+      <div class="feature-item"><span class="icon">🎨</span><p>Custom branding / white-label</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 3: UX SCREENS -->
+<section id="ux">
+  <div class="section-label">03 — UX / Screens</div>
+  <h2>The Complete User Flow</h2>
+  <p class="section-desc">6 screens. 2 users. 1 shared session. Designed for Zoom, Meet, and Teams screen sharing.</p>
+
+  <img
+    src="iareferee_flow_diagram_1774207046365.png"
+    alt="IAReferee 5-screen user flow diagram"
+    class="flow-img fade-in"
+    onerror="this.style.display='none'"
+  />
+
+  <div class="screens-grid">
+
+    <!-- Screen 1 -->
+    <div class="screen-card fade-in">
+      <div class="screen-header">
+        <div class="screen-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+        <div class="screen-title-bar">IAReferee · Session #0042</div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-num">Screen 01</div>
+        <div class="screen-name">Welcome & Agreement</div>
+        <div class="ui-mock">
+          <div class="ui-mock-title">⚖️ IAReferee — Session Rules</div>
+          <div class="mock-row"><span class="mock-label">🧑 Party A (Client)</span><span class="mock-status-ok">✅ Agreed</span></div>
+          <div class="mock-row"><span class="mock-label">🏢 Party B (Provider)</span><span class="mock-status-ok">✅ Agreed</span></div>
+          <div class="mock-btn primary" style="width:100%;margin-top:10px;display:block;">BEGIN SESSION →</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 2 -->
+    <div class="screen-card fade-in">
+      <div class="screen-header">
+        <div class="screen-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+        <div class="screen-title-bar">IAReferee · Upload Documents</div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-num">Screen 02</div>
+        <div class="screen-name">Document Upload & Dual Approval</div>
+        <div class="ui-mock">
+          <div class="ui-mock-title">📄 Reference Documents</div>
+          <div class="mock-field">📎 contract_v2.pdf — uploaded ✓</div>
+          <div class="mock-row"><span class="mock-label">Party A Approval</span><span class="mock-status-ok">✅ Approved</span></div>
+          <div class="mock-row"><span class="mock-label">Party B Approval</span><span class="mock-status-pending">⏳ Pending…</span></div>
+          <div class="mock-btn success" style="display:block;margin-top:8px;">APPROVE DOCUMENT</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 3 -->
+    <div class="screen-card fade-in">
+      <div class="screen-header">
+        <div class="screen-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+        <div class="screen-title-bar">IAReferee · Submit Dispute</div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-num">Screen 03</div>
+        <div class="screen-name">Dispute Submission</div>
+        <div class="ui-mock">
+          <div class="ui-mock-title">✍️ Describe the Dispute (Party A)</div>
+          <div class="mock-field" style="color:var(--text);">"The provider did not deliver the API integration as per Section 3 of the contract."</div>
+          <div class="mock-btn primary" style="display:block;margin-top:10px;">SUBMIT DISPUTE →</div>
+          <div style="color:var(--muted);font-size:0.73rem;margin-top:8px;">Party B must accept this framing before AI is called.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 4 -->
+    <div class="screen-card fade-in">
+      <div class="screen-header">
+        <div class="screen-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+        <div class="screen-title-bar">IAReferee · Accept Dispute</div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-num">Screen 04</div>
+        <div class="screen-name">Dispute Acceptance (Party B)</div>
+        <div class="ui-mock">
+          <div class="ui-mock-title">🔍 Review Dispute</div>
+          <div class="mock-field" style="color:var(--text);">"The provider did not deliver the API integration as per Section 3."</div>
+          <div class="mock-btns">
+            <div class="mock-btn success" style="flex:1;">✅ ACCEPT</div>
+            <div class="mock-btn danger"  style="flex:1;">❌ REJECT</div>
+          </div>
+          <div style="color:var(--muted);font-size:0.73rem;margin-top:8px;">Reject = returns to Screen 3 for revision</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 5 -->
+    <div class="screen-card fade-in" style="grid-column: span 1;">
+      <div class="screen-header">
+        <div class="screen-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+        <div class="screen-title-bar">IAReferee · AI Decision</div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-num">Screen 05</div>
+        <div class="screen-name">AI Ruling — Live Result</div>
+        <div class="ui-mock">
+          <div class="ui-mock-title">🤖 IAReferee Decision</div>
+          <div class="mock-ruling">
+            <div class="ruling-label">RULING</div>
+            <div class="ruling-val">✅ In Favour of Party A</div>
+          </div>
+          <div style="color:var(--muted);font-size:0.77rem;margin-bottom:6px;">Section 3.2 clearly states the API endpoints must be delivered by milestone 2. No evidence of delivery was found.</div>
+          <div class="mock-ref">📄 contract_v2.pdf, §3.2 — "…deliverable includes REST API endpoints for [X, Y, Z]…"</div>
+          <div class="mock-btn primary" style="display:block;margin-top:10px;">📋 Export Summary</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 6 -->
+    <div class="screen-card fade-in">
+      <div class="screen-header">
+        <div class="screen-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+        <div class="screen-title-bar">IAReferee · Summary</div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-num">Screen 06 — Optional</div>
+        <div class="screen-name">Session Summary & Export</div>
+        <div class="ui-mock">
+          <div class="ui-mock-title">📋 Session #IARe-0042</div>
+          <div class="mock-row"><span class="mock-label">Date</span><span style="color:var(--text);font-size:0.78rem;">2026-03-22</span></div>
+          <div class="mock-row"><span class="mock-label">Document</span><span style="color:var(--text);font-size:0.78rem;">contract_v2.pdf</span></div>
+          <div class="mock-row"><span class="mock-label">Ruling</span><span class="mock-status-ok">✅ Party A</span></div>
+          <div class="mock-btns" style="margin-top:10px;">
+            <div class="mock-btn primary" style="flex:1;">⬇ PDF</div>
+            <div class="mock-btn" style="flex:1;background:var(--card);border:1px solid var(--border);color:var(--text);">🔗 Share</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 4: DELIVERY -->
+<section id="delivery">
+  <div class="section-label">04 — Delivery</div>
+  <h2>What You Get for €100 (+€25)</h2>
+  <p class="section-desc">A real, working, shareable web app. AI is live. Both languages functional.</p>
+
+  <div class="delivery-grid fade-in">
+    <div class="delivery-item"><div class="delivery-check">✓</div><div class="delivery-text"><strong>Working Softr Web App</strong><span>Shareable URL, real app, no install</span></div></div>
+    <div class="delivery-item"><div class="delivery-check">✓</div><div class="delivery-text"><strong>Airtable Database</strong><span>Configured, schema ready, audit trail</span></div></div>
+    <div class="delivery-item"><div class="delivery-check">✓</div><div class="delivery-text"><strong>Make.com Automation</strong><span>Doc → AI → Result pipeline, zero server</span></div></div>
+    <div class="delivery-item"><div class="delivery-check">✓</div><div class="delivery-text"><strong>Live AI Rulings</strong><span>GPT-4o reads your actual document</span></div></div>
+    <div class="delivery-item"><div class="delivery-check">✓</div><div class="delivery-text"><strong>All 6 Screens</strong><span>Fully functional, tested with real cases</span></div></div>
+    <div class="delivery-item"><div class="delivery-check">✓</div><div class="delivery-text"><strong>Spanish UI</strong><span>Included in base €100</span></div></div>
+    <div class="delivery-item"><div class="delivery-check">✓</div><div class="delivery-text"><strong>English UI (Bilingual)</strong><span>Language toggle with €25 bonus</span></div></div>
+    <div class="delivery-item"><div class="delivery-check">✓</div><div class="delivery-text"><strong>Session Export</strong><span>Copy or download session summary</span></div></div>
+  </div>
+
+  <div class="limitations fade-in">
+    <h3>⚠️ Known Limitations (Honest Scope)</h3>
+    <ul>
+      <li>No user accounts — session is URL-based (designed for screen sharing, not private logins)</li>
+      <li>No persistent history beyond Airtable session record</li>
+      <li>OpenAI API costs (~€0.01–€0.05/session) are billed separately to the client</li>
+      <li>Works best on desktop browsers; not optimized for mobile in Phase 1</li>
+      <li>Max document size ~5–10 pages (GPT-4o context window)</li>
+    </ul>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 5: TIMELINE -->
+<section id="timeline">
+  <div class="section-label">05 — Timeline</div>
+  <h2>Hours & Delivery</h2>
+  <p class="section-desc">22 hours total. Delivered in 5–7 days.</p>
+
+  <div class="timeline fade-in">
+    <div class="timeline-row">
+      <div class="tl-hours">2h</div>
+      <div class="tl-task">Airtable schema design</div>
+      <div class="tl-bar-wrap"><div class="tl-bar" style="width:9%"></div></div>
+    </div>
+    <div class="timeline-row">
+      <div class="tl-hours">8h</div>
+      <div class="tl-task">Softr screens build (all 6 screens)</div>
+      <div class="tl-bar-wrap"><div class="tl-bar" style="width:36%"></div></div>
+    </div>
+    <div class="timeline-row">
+      <div class="tl-hours">4h</div>
+      <div class="tl-task">Make.com automation flows</div>
+      <div class="tl-bar-wrap"><div class="tl-bar" style="width:18%"></div></div>
+    </div>
+    <div class="timeline-row">
+      <div class="tl-hours">3h</div>
+      <div class="tl-task">OpenAI prompt engineering + testing</div>
+      <div class="tl-bar-wrap"><div class="tl-bar" style="width:14%"></div></div>
+    </div>
+    <div class="timeline-row">
+      <div class="tl-hours">2h</div>
+      <div class="tl-task">Bilingual UI (ES + EN toggle)</div>
+      <div class="tl-bar-wrap"><div class="tl-bar" style="width:9%"></div></div>
+    </div>
+    <div class="timeline-row">
+      <div class="tl-hours">2h</div>
+      <div class="tl-task">Testing with real dispute scenarios</div>
+      <div class="tl-bar-wrap"><div class="tl-bar" style="width:9%"></div></div>
+    </div>
+    <div class="timeline-row">
+      <div class="tl-hours">1h</div>
+      <div class="tl-task">Final delivery & handover documentation</div>
+      <div class="tl-bar-wrap"><div class="tl-bar" style="width:5%"></div></div>
+    </div>
+    <div class="timeline-total">
+      <span class="total-label">Total Estimated Hours</span>
+      <span class="total-val">~22 hours</span>
+    </div>
+  </div>
+  <div class="delivery-time fade-in">🗓️ Delivery: <span>5–7 calendar days</span> from project start</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 6: ROADMAP -->
+<section id="phases">
+  <div class="section-label">06 — Future Phases</div>
+  <h2>The Product Roadmap</h2>
+  <p class="section-desc">Phase 1 proves value. Phases 2 and 3 build a real business.</p>
+
+  <img
+    src="iareferee_roadmap_1774207062351.png"
+    alt="IAReferee 3-phase product roadmap"
+    class="roadmap-img fade-in"
+    onerror="this.style.display='none'"
+  />
+
+  <div class="phases-grid">
+    <div class="phase-card p1 fade-in">
+      <div class="phase-tag">Phase 1 — Complete</div>
+      <div class="phase-title">🚀 MVP — Prove It Works</div>
+      <div class="phase-meta">€100 + €25 · ~22h · 5–7 days</div>
+      <div class="phase-item"><div class="phase-dot"></div><div><div class="phase-item-name">Agreement Screen</div><div class="phase-item-why">Establishes mutual consent before session begins</div></div></div>
+      <div class="phase-item"><div class="phase-dot"></div><div><div class="phase-item-name">Dual Document Approval</div><div class="phase-item-why">No document is used without both parties signing off</div></div></div>
+      <div class="phase-item"><div class="phase-dot"></div><div><div class="phase-item-name">Dispute + Acceptance Flow</div><div class="phase-item-why">Both parties agree on dispute framing before AI runs</div></div></div>
+      <div class="phase-item"><div class="phase-dot"></div><div><div class="phase-item-name">Live AI Ruling</div><div class="phase-item-why">GPT-4o ruling with document reference, viewed together</div></div></div>
+    </div>
+    <div class="phase-card p2 fade-in">
+      <div class="phase-tag">Phase 2 — Trust & Growth</div>
+      <div class="phase-title">🛡️ Persistent Sessions</div>
+      <div class="phase-meta">~€300 · ~30h · 3–4 weeks</div>
+      <div class="phase-item"><div class="phase-dot"></div><div><div class="phase-item-name">User Accounts (Email Auth)</div><div class="phase-item-why">Parties return to their dispute history</div></div></div>
+      <div class="phase-item"><div class="phase-dot"></div><div><div class="phase-item-name">Session Archive</div><div class="phase-item-why">Review all past rulings, audit trail</div></div></div>
+      <div class="phase-item"><div class="phase-dot"></div><div><div class="phase-item-name">Counter-Statement</div><div class="phase-item-why">Party B adds a counter before AI decides</div></div></div>
+      <div class="phase-item"><div class="phase-dot"></div><div><div class="phase-item-name">Email Notifications</div><div class="phase-item-why">Alert both parties when action is required</div></div></div>
+      <div class="phase-item"><div class="phase-dot"></div><div><div class="phase-item-name">Longer Document Support</div><div class="phase-item-why">Chunking for contracts 20+ pages</div></div></div>
+    </div>
+    <div class="phase-card p3 fade-in">
+      <div class="phase-tag">Phase 3 — Scale</div>
+      <div class="phase-title">🌍 SaaS & Monetization</div>
+      <div class="phase-meta">~€500 · ~50h · 2 months</div>
+      <div class="phase-item"><div class="phase-dot"></div><div><div class="phase-item-name">Subscription Plans (€9–€29/mo)</div><div class="phase-item-why">Sustainable revenue per team</div></div></div>
+      <div class="phase-item"><div class="phase-dot"></div><div><div class="phase-item-name">White-Label / Custom Domain</div><div class="phase-item-why">Agencies, law firms, brokers</div></div></div>
+      <div class="phase-item"><div class="phase-dot"></div><div><div class="phase-item-name">Multi-Document Sessions</div><div class="phase-item-why">Complex projects with many contracts</div></div></div>
+      <div class="phase-item"><div class="phase-dot"></div><div><div class="phase-item-name">Mediator Role (3rd Party)</div><div class="phase-item-why">Observer joins without voting power</div></div></div>
+      <div class="phase-item"><div class="phase-dot"></div><div><div class="phase-item-name">Multi-Language AI (FR, DE, AR)</div><div class="phase-item-why">Expand to new markets</div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 7: CHARGING MODEL -->
+<section id="pricing">
+  <div class="section-label">07 — Business Model</div>
+  <h2>How to Charge Parties</h2>
+  <p class="section-desc">Simple escalation from per-session pilot to full SaaS.</p>
+
+  <div class="pricing-grid fade-in">
+    <div class="pricing-card">
+      <div class="pricing-icon">🎟️</div>
+      <div class="pricing-model">Per Session (MVP)</div>
+      <div class="pricing-amount">€5 – €10 / dispute</div>
+      <div class="pricing-desc">Simplest to test. Pay-as-you-go, no accounts needed.</div>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-icon">📦</div>
+      <div class="pricing-model">Credit Packs</div>
+      <div class="pricing-amount">10 or 50 sessions</div>
+      <div class="pricing-desc">Buy in bulk, use whenever. Great for active agencies.</div>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-icon">🔄</div>
+      <div class="pricing-model">Monthly SaaS</div>
+      <div class="pricing-amount">€9 / €29 per month</div>
+      <div class="pricing-desc">Individual or team plans. Stripe integration in Phase 2.</div>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-icon">🏢</div>
+      <div class="pricing-model">Enterprise</div>
+      <div class="pricing-amount">Custom pricing</div>
+      <div class="pricing-desc">White-label, volume contracts, SLA. Agencies & law firms.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 8: WHY THIS WINS -->
+<section id="why">
+  <div class="section-label">08 — Why This Wins</div>
+  <h2>Selection Criteria — Met & Exceeded</h2>
+  <p class="section-desc">Clarity · Simplicity · Realistic Execution · Understanding of the Problem</p>
+
+  <div class="why-grid">
+    <div class="why-card fade-in">
+      <div class="why-num">01</div>
+      <div><div class="why-title">Fastest to Build</div><div class="why-desc">Softr + Airtable + Make.com = real app in 5 days. No server, no DevOps, no risk of overrun.</div></div>
+    </div>
+    <div class="why-card fade-in">
+      <div class="why-num">02</div>
+      <div><div class="why-title">Matches the Brief Exactly</div><div class="why-desc">Dual consent, shared URL, AI with document references. Every requirement is addressed.</div></div>
+    </div>
+    <div class="why-card fade-in">
+      <div class="why-num">03</div>
+      <div><div class="why-title">No Overengineering</div><div class="why-desc">Every single feature serves the 2-party, screen-sharing use case. Nothing wasted.</div></div>
+    </div>
+    <div class="why-card fade-in">
+      <div class="why-num">04</div>
+      <div><div class="why-title">Real AI Output</div><div class="why-desc">GPT-4o reads your actual document. Not a mock, not a demo — a working AI referee.</div></div>
+    </div>
+    <div class="why-card fade-in">
+      <div class="why-num">05</div>
+      <div><div class="why-title">Clear Phased Roadmap</div><div class="why-desc">Shows product thinking beyond the MVP. Phase 2 adds trust; Phase 3 builds the business.</div></div>
+    </div>
+    <div class="why-card fade-in">
+      <div class="why-num">06</div>
+      <div><div class="why-title">Honest Limitations</div><div class="why-desc">We tell you what's not in Phase 1. No false promises. That's how long-term trust is built.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="fade-in">
+  <div class="footer-logo">⚖️ <span>IA</span>Referee</div>
+  <div class="footer-tagline">AI-Powered Dispute Resolution · Contest Proposal · March 2026</div>
+  <div class="footer-badges">
+    <span class="fbadge">🏆 €50 Contest Submission</span>
+    <span class="fbadge">🚀 MVP: €100 + €25 EN</span>
+    <span class="fbadge">⏱️ 22h · 5–7 days</span>
+    <span class="fbadge">🤖 GPT-4o Powered</span>
+    <span class="fbadge">🌐 ES + EN Bilingual</span>
+  </div>
+  <div class="footer-copy">Proposal prepared with care for winning the competition · Built to last beyond it.</div>
+</footer>
+
+<script>
+  // Scroll-triggered fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
